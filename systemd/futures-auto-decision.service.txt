@@ -1,0 +1,14 @@
+[Unit]
+Description=Bybit Auto Decision Bot
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/root
+EnvironmentFile=/root/smc_env
+ExecStart=/root/gepard-venv/bin/python3 /root/futures_auto_decision.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
